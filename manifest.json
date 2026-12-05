@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "crazybadger.workspace-ribbon",
   "name": "Workspace Ribbon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "crazybadger",
   "license": "MIT",
   "description": "Miss macOS Mission Control? Swipe 3 fingers up on your touchpad for a clickable strip of every workspace across the top of the screen, with live app icons per workspace; swipe down to dismiss. Click a tile (or press its number) to jump straight there. Works with a keybind too, if you'd rather not use gestures.",

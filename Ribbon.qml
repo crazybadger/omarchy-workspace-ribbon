@@ -5,6 +5,14 @@ import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+// Both forms, on purpose. Qt 6.12 (Omarchy 4.5/4.6+) added a QtQuick singleton
+// of its own called Color, so a bare `Color.*` is ambiguous and resolves by
+// import order -- it happens to still work here because qs.Commons is imported
+// last, but the marketplace's compatibility check rejects it outright and a
+// reshuffle of these lines would silently break every colour in the file.
+// Color is the ONLY collision: Style, Border and Util have no QtQuick namesake,
+// so they stay unqualified and only Color is written as Commons.Color.
+import qs.Commons as Commons
 import qs.Ui
 
 // A macOS Mission-Control-style strip across the top of the screen: one tile
@@ -297,10 +305,10 @@ Item {
 
   // ---------------------------------------------------------------- style
 
-  property color scrim: Color.menu.scrim
-  property color surfaceColor: Color.menu.background
+  property color scrim: Commons.Color.menu.scrim
+  property color surfaceColor: Commons.Color.menu.background
   readonly property int cornerRadius: Style.cornerRadius
-  property var borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+  property var borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
 
   readonly property int tileWidth: Style.space(104)
   readonly property int tileHeight: Style.space(84)
@@ -375,9 +383,9 @@ Item {
             Layout.preferredWidth: root.tileWidth
             Layout.preferredHeight: root.tileHeight
             radius: root.cornerRadius
-            color: focused ? Color.menu.selectedBackground : "transparent"
+            color: focused ? Commons.Color.menu.selectedBackground : "transparent"
             border.width: focused ? 2 : 1
-            border.color: focused ? Color.accent : Color.menu.border
+            border.color: focused ? Commons.Color.accent : Commons.Color.menu.border
             opacity: occupied || focused ? 1 : 0.55
 
             Behavior on opacity { NumberAnimation { duration: 120 } }
@@ -389,7 +397,7 @@ Item {
               Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: String(tile.modelData)
-                color: tile.focused ? Color.menu.selectedText : Color.menu.text
+                color: tile.focused ? Commons.Color.menu.selectedText : Commons.Color.menu.text
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.font.title
                 font.bold: tile.focused
@@ -420,7 +428,7 @@ Item {
                 Text {
                   visible: tile.toplevels.length > 5
                   text: "+" + (tile.toplevels.length - 5)
-                  color: tile.focused ? Color.menu.selectedText : Color.menu.text
+                  color: tile.focused ? Commons.Color.menu.selectedText : Commons.Color.menu.text
                   font.family: Style.font.menuFamily
                   font.pixelSize: Math.max(8, Style.font.title - 4)
                 }
